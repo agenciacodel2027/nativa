@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da fábrica · Nativa Alimentos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<aside class="lateral">
+  <div class="marca"><b>Nativa</b><small>Painel da fábrica</small></div>
+  <nav class="abas" aria-label="Partes do painel">
+    <button data-aba="hoje" class="ativa">Hoje</button>
+    <button data-aba="pedidos">Pedidos</button>
+    <button data-aba="producao">Produção</button>
+    <button data-aba="estoque">Estoque</button>
+    <button data-aba="clientes">Revendedores</button>
+    <button data-aba="catalogo">Mostruário</button>
+    <button data-aba="ajustes">Ajustes e cópia</button>
+  </nav>
+  <a class="ver-site" href="index.html" target="_blank">Ver o site ↗</a>
+</aside>
+
+<main class="conteudo">
+  <section data-parte="hoje">
+    <header class="cab"><div><h1>Hoje</h1><p id="hojeData"></p></div><button class="btn sec" id="btnExemplos">Carregar exemplos</button></header>
+    <div class="kpis" id="kpis"></div>
+    <div class="duas">
+      <div class="caixa"><h2>O robô encontrou</h2><p class="sub">Conferido sozinho cada vez que o painel abre. Cada aviso tem a ação pronta.</p><ul class="alertas" id="alertas"></ul></div>
+      <div class="caixa"><h2>Vendas por mês</h2><div id="grafico" class="grafico"></div><h2 class="mt">Mais pedidos</h2><ol class="top" id="top"></ol></div>
+    </div>
+  </section>
+
+  <section data-parte="pedidos" hidden>
+    <header class="cab"><div><h1>Pedidos</h1><p>Do site, do WhatsApp ou do vendedor. Ao marcar <b>Entregue</b>, o estoque baixa sozinho.</p></div><button class="btn" data-novo="pedido">+ Novo pedido</button></header>
+    <div class="filtro-linha"><input type="search" id="buscaPed" placeholder="Buscar cliente ou cidade"><select id="filtroSit"><option value="">Todas as situações</option></select></div>
+    <div class="quadro" id="quadroPedidos"></div>
+  </section>
+
+  <section data-parte="producao" hidden>
+    <header class="cab"><div><h1>Produção</h1><p>Cada lote fabricado entra no estoque na hora e fica de olho na validade.</p></div><button class="btn" data-novo="lote">+ Lançar lote</button></header>
+    <table class="tabela" id="tabLotes"></table>
+  </section>
+
+  <section data-parte="estoque" hidden>
+    <header class="cab"><div><h1>Estoque</h1><p>Mexa no número para acertar a contagem. Abaixo do mínimo vira aviso no "Hoje" e pode marcar "Em falta" no site.</p></div></header>
+    <div class="filtro-linha"><input type="search" id="buscaEst" placeholder="Buscar produto"><label class="chk"><input type="checkbox" id="soBaixo"> Só o que está baixo</label></div>
+    <table class="tabela" id="tabEstoque"></table>
+  </section>
+
+  <section data-parte="clientes" hidden>
+    <header class="cab"><div><h1>Revendedores</h1><p>Quem compra da fábrica. Quem passa de 30 dias sem pedir aparece no "Hoje" com a mensagem de reposição pronta.</p></div><button class="btn" data-novo="cliente">+ Novo revendedor</button></header>
+    <div class="cartoes" id="listaClientes"></div>
+  </section>
+
+  <section data-parte="catalogo" hidden>
+    <header class="cab"><div><h1>Mostruário do site</h1><p>Esconda, marque novidade, ponha foto e preço sugerido. Depois aperte <b>Publicar no site</b>.</p></div><div class="botoes"><button class="btn sec" id="btnAutoFalta">Marcar em falta pelo estoque</button><button class="btn" id="btnPublicar">Publicar no site</button></div></header>
+    <label class="campo largo">Aviso no topo do site (vazio = sem aviso)<input id="avisoSite" placeholder="Ex.: Pedidos de fim de ano até 15/12"></label>
+    <div class="grade-cat" id="gradeCat"></div>
+  </section>
+
+  <section data-parte="ajustes" hidden>
+    <header class="cab"><div><h1>Ajustes e cópia</h1></div></header>
+    <div class="duas">
+      <div class="caixa">
+        <h2>WhatsApp de vendas</h2><p class="sub">Para onde vão os pedidos do site e de onde saem as mensagens prontas.</p>
+        <label class="campo">Número com DDD<input id="cfgWhats" inputmode="tel" placeholder="(34) 9 0000-0000"></label>
+        <button class="btn" id="salvarCfg">Salvar</button>
+      </div>
+      <div class="caixa">
+        <h2>Cópia dos dados</h2><p class="sub">Pedidos, estoque e revendedores ficam só neste aparelho. Baixe a cópia toda semana.</p>
+        <div class="botoes"><button class="btn sec" id="baixarCopia">Baixar cópia</button><label class="btn sec">Restaurar cópia<input type="file" id="restaurar" accept=".json" hidden></label><button class="btn perigo" id="limparTudo">Apagar tudo</button></div>
+        <p class="sub mt">Os exemplos servem só para mostrar o painel e levam a marca EXEMPLO.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="janela" id="janela"><form method="dialog" id="formJanela"></form></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="dados.js"></script>
+<script src="publicado.js"></script>
+<script src="comum.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nativa Alimentos · Pimentas e conservas de Coromandel-MG</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Mostruário da Nativa Alimentos: pimentas em conserva, molhos, cremes e conservas do cerrado, feitos em Coromandel-MG. Monte seu pedido e mande pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="faixa-demo">Demonstração: amostra de site preparada para a Nativa Alimentos. Ainda não é o canal oficial da empresa.</div>
+<div class="aviso-topo" id="avisoTopo" hidden></div>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Nativa Alimentos, início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c2 0 3 2 3 4 6 1 9 7 8 14-1 8-7 12-12 12-6 0-10-5-10-12 0-7 4-12 8-14 0-2 1-4 3-4z" fill="#c8161d"/><path d="M20 3c0 3 1 5 4 6" stroke="#3f7d20" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <span><b>Nativa</b><small>Alimentos · Coromandel-MG</small></span>
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#produtos">Produtos</a><a href="#ardor">Escala de ardor</a><a href="#revenda">Seja revendedor</a><a href="#onde">Onde encontrar</a>
+  </nav>
+  <button class="btn-lista" id="abrirLista" aria-label="Abrir minha lista de pedido">Minha lista <span id="contaLista">0</span></button>
+</header>
+
+<main>
+<section class="abertura" id="inicio">
+  <div class="abertura-texto">
+    <p class="selo">Fábrica em Coromandel-MG desde 2016</p>
+    <h1>Pimenta do cerrado, <em>do jeito que a roça faz.</em></h1>
+    <p class="lead">Biquinho, bode, cumari, malagueta, molhos e conservas de pequi, jurubeba e alho. Escolha os produtos, monte a sua lista e mande o pedido pelo WhatsApp.</p>
+    <div class="acoes"><a class="btn" href="#produtos">Ver o mostruário</a><a class="btn btn-claro" href="#revenda">Quero revender</a></div>
+    <ul class="numeros" id="numeros"></ul>
+  </div>
+  <div class="abertura-vitrine" id="vitrine" aria-hidden="true"></div>
+</section>
+
+<section class="secao" id="produtos">
+  <div class="secao-topo">
+    <h2>Mostruário</h2>
+    <p>As embalagens desta página são ilustrações. Fotos reais entram aqui pelo painel da fábrica.</p>
+  </div>
+  <div class="filtros">
+    <div class="abas-cat" id="abasCat" role="tablist" aria-label="Categorias"></div>
+    <div class="filtros-linha">
+      <label class="busca"><span class="sr">Buscar produto</span><input id="busca" type="search" placeholder="Buscar: pequi, cumari, 5 L…"></label>
+      <label class="sel">Ardor
+        <select id="filtroArdor"><option value="">Qualquer</option><option value="0">Sem ardor</option><option value="1-2">Suave a médio</option><option value="3-4">Ardido</option><option value="5">Muito forte</option></select>
+      </label>
+    </div>
+  </div>
+  <p class="contagem" id="contagem" aria-live="polite"></p>
+  <div class="grade" id="grade"></div>
+</section>
+
+<section class="secao ardor" id="ardor">
+  <div class="secao-topo"><h2>Escala de ardor</h2><p>Para ninguém errar na mão. A escala é a de cada pimenta em geral, não uma medição da fábrica.</p></div>
+  <ol class="escala" id="escala"></ol>
+</section>
+
+<section class="secao revenda" id="revenda">
+  <div class="revenda-caixa">
+    <div>
+      <h2>Venda Nativa no seu mercado, empório ou restaurante</h2>
+      <p>Potes de mesa, baldes de 1,7 kg e galões de 5 L para cozinha profissional. Conte quem você é que a fábrica responde com a tabela de revenda.</p>
+      <ul class="lista-check"><li>Linha de mesa e linha food service</li><li>Pedido pelo WhatsApp, sem cadastro em site</li><li>Direto da fábrica em Coromandel</li></ul>
+    </div>
+    <form id="formRevenda" class="form" novalidate>
+      <label>Seu nome<input name="nome" required autocomplete="name"></label>
+      <label>Nome do comércio<input name="loja" required autocomplete="organization"></label>
+      <label>Cidade<input name="cidade" required autocomplete="address-level2"></label>
+      <label>Tipo<select name="tipo"><option>Mercado ou empório</option><option>Restaurante ou lanchonete</option><option>Distribuidor</option><option>Feira ou loja de presente</option></select></label>
+      <button class="btn" type="submit">Mandar pelo WhatsApp</button>
+      <p class="form-msg" id="msgRevenda" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="secao" id="onde">
+  <div class="secao-topo"><h2>Onde encontrar</h2></div>
+  <div class="onde" id="onde-lista"></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div><b>Nativa Alimentos Ltda</b><br><span id="rodCnpj"></span><br><span id="rodEnd"></span></div>
+  <div class="rodape-dir"><a href="admin.html">Área da fábrica</a><span>Consuma pimenta com moderação. Mantenha longe de crianças pequenas os molhos muito fortes.</span></div>
+</footer>
+
+<!-- Lista de pedido -->
+<aside class="gaveta" id="gaveta" aria-label="Minha lista de pedido" hidden>
+  <div class="gaveta-topo"><h2>Minha lista</h2><button class="fechar" id="fecharLista" aria-label="Fechar">×</button></div>
+  <div class="gaveta-itens" id="itensLista"></div>
+  <form class="form" id="formPedido">
+    <label>Seu nome<input name="nome" required autocomplete="name"></label>
+    <label>Cidade<input name="cidade" required autocomplete="address-level2"></label>
+    <label>Observação<input name="obs" placeholder="Entrega, prazo, forma de pagamento…"></label>
+    <button class="btn" type="submit">Mandar pedido no WhatsApp</button>
+    <p class="form-msg" id="msgPedido" role="status"></p>
+  </form>
+</aside>
+<div class="veu" id="veu" hidden></div>
+
+<!-- Detalhe do produto -->
+<dialog class="detalhe" id="detalhe">
+  <button class="fechar" id="fecharDetalhe" aria-label="Fechar">×</button>
+  <div class="detalhe-corpo" id="detalheCorpo"></div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="publicado.js"></script>
+<script src="comum.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

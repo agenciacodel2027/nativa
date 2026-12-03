@@ -256,11 +256,11 @@
     $("#gradeCat").innerHTML = N.produtos.map((p) => {
       const a = D.catalogo.produtos[p.id] || {};
       const pp = Object.assign({}, p, a);
-      return `<div class="pcat${a.oculto ? " oculto" : ""}" data-p="${p.id}"><div class="fig">${a.foto ? `<img src="${esc(a.foto)}" alt="">` : C.embalagem(p)}</div><b>${esc(p.nome)}</b>
+      return `<div class="pcat${a.oculto ? " oculto" : ""}" data-p="${p.id}"><div class="fig">${(a.foto || p.foto) ? `<img src="${esc(a.foto || p.foto)}" alt="">` : C.embalagem(p)}</div><b>${esc(p.nome)}</b>
         <label><input type="checkbox" data-k="oculto"${a.oculto ? " checked" : ""}> Esconder do site</label>
         <label><input type="checkbox" data-k="novidade"${a.novidade ? " checked" : ""}> Novidade</label>
         <label><input type="checkbox" data-k="esgotado"${a.esgotado ? " checked" : ""}> Em falta</label>
-        <input data-k="foto" placeholder="Link da foto (opcional)" value="${esc(a.foto || "")}">
+        <input data-k="foto" placeholder="Trocar foto: link (opcional)" value="${esc(a.foto || "")}">
         <input data-k="preco" placeholder="Preço sugerido ${esc(pp.tamanhos[0])}" value="${esc(a.precos ? a.precos[pp.tamanhos[0]] || "" : "")}"></div>`;
     }).join("");
     $$("#gradeCat input").forEach((i) => (i.onchange = () => {

@@ -10,7 +10,9 @@ window.NATIVA = {
     cidade: "Coromandel - MG",
     endereco: "Rua Prozolina Belarmina de Oliveira, 11 - Padre Lázaro Menezes - Coromandel/MG - CEP 38551-072",
     whatsapp: "", // PENDENTE: número de vendas confirmado com a empresa (o painel grava aqui)
-    instagram: "" // PENDENTE
+    instagram: "nativa_alimentos_1", // perfil sem posts em 03/12/2026; destaque "catálogo"
+    slogan: "Conservas que dão sabor ao seu negócio",
+    venda: "Somente atacado · Envio para todo o Brasil"
   },
   categorias: [
     { id: "pimentas", nome: "Pimentas em conserva" },
@@ -65,3 +67,6 @@ window.NATIVA = {
     // PENDENTE: mercados e empórios de Coromandel e região que revendem a Nativa
   ]
 };
+
+// Fotos reais dos produtos (rótulo da Nativa), em img/produtos/<id>.webp
+window.NATIVA.produtos.forEach(function (p) { p.foto = p.foto || "img/produtos/" + p.id + ".webp"; });

@@ -21,9 +21,9 @@
   const totalTam = cat.produtos.reduce((s, p) => s + p.tamanhos.length, 0);
   $("#numeros").innerHTML = `<li><b>${cat.produtos.length}</b><span>produtos</span></li><li><b>${totalTam}</b><span>tamanhos, do pote de mesa ao galão</span></li><li><b>${N.categorias.length}</b><span>linhas</span></li>`;
 
-  const destaque = ["biquinho", "molho-habanero", "pequi-fatiado", "cumari-vermelha"].map((id) => cat.produtos.find((p) => p.id === id)).filter(Boolean);
+  const destaque = ["biquinho-amarela", "molho-tabasco", "pepino-temperado", "mista"].map((id) => cat.produtos.find((p) => p.id === id)).filter(Boolean);
   $("#vitrine").innerHTML = destaque.map((p) => `<div class="pote">${p.foto ? `<img src="${esc(p.foto)}" alt="">` : C.embalagem(p)}</div>`).join("") +
-    `<span class="flutua" style="top:10%;left:8%">sem ardor</span><span class="flutua" style="top:18%;right:8%;animation-delay:-2s">do cerrado</span>`;
+    `<span class="flutua" style="top:10%;left:8%">direto da fábrica</span><span class="flutua" style="top:18%;right:8%;animation-delay:-2s">do cerrado</span>`;
 
   // ---------- filtros ----------
   let catAtual = "", termo = "", ardor = "";
@@ -92,7 +92,7 @@
           <div><b>Tamanho</b><div class="tamanhos">${p.tamanhos.map((t) => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === tam}">${esc(t)}</button>`).join("")}</div></div>
           ${p.precos && p.precos[tam] ? `<p class="preco">Preço sugerido: <b>${esc(p.precos[tam])}</b></p>` : `<p class="preco">Preço e condições pelo WhatsApp.</p>`}
           <button class="btn" id="detalheAdd"${p.esgotado ? " disabled" : ""}>${p.esgotado ? "Em falta no momento" : "Pôr na minha lista"}</button>
-          ${p.foto ? "" : '<p class="preco">Imagem ilustrativa.</p>'}
+          
         </div>`;
     };
     pintar();
@@ -122,9 +122,9 @@
   function pintarLista() {
     $("#itensLista").innerHTML = lista.length ? lista.map((i, k) => {
       const p = cat.todos.find((x) => x.id === i.id) || { nome: i.id, tamanhos: [i.t], cor: "#999", id: i.id, tipo: "pote", cat: "" };
-      return `<div class="item">${C.embalagem(p, i.t)}<div><b>${esc(p.nome)}</b><small>${esc(i.t)}</small></div>
+      return `<div class="item">${p.foto ? `<img src="${esc(p.foto)}" alt="">` : C.embalagem(p, i.t)}<div><b>${esc(p.nome)}</b><small>${esc(i.t)}</small></div>
         <div class="qtd"><button data-k="${k}" data-d="-1" aria-label="Tirar um">−</button><span>${i.q}</span><button data-k="${k}" data-d="1" aria-label="Pôr mais um">+</button></div></div>`;
-    }).join("") : `<p class="vazio">Sua lista está vazia. Toque no + dos produtos.</p>`;
+    }).join("") : `<p class="vazio">Seu pedido está vazio. Toque no + dos produtos.</p>`;
   }
   $("#itensLista").addEventListener("click", (e) => {
     const b = e.target.closest("[data-k]"); if (!b) return;
@@ -148,16 +148,16 @@
   $("#formPedido").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, m = $("#msgPedido");
-    if (!lista.length) { m.textContent = "Ponha pelo menos um produto na lista."; return; }
+    if (!lista.length) { m.textContent = "Ponha pelo menos um produto no pedido."; return; }
     if (!f.nome.value.trim() || !f.cidade.value.trim()) { m.textContent = "Preencha nome e cidade."; return; }
     const linhas = lista.map((i) => { const p = cat.todos.find((x) => x.id === i.id) || { nome: i.id }; return `• ${i.q}x ${p.nome} (${i.t})`; });
-    const txt = `Olá, Nativa! Quero fazer um pedido:\n\n${linhas.join("\n")}\n\nNome: ${f.nome.value.trim()}\nCidade: ${f.cidade.value.trim()}` + (f.obs.value.trim() ? `\nObs.: ${f.obs.value.trim()}` : "") + `\n\n(pedido montado no site)`;
+    const txt = `Olá, Nativa! Quero fazer um pedido de atacado:\n\n${linhas.join("\n")}\n\nNome: ${f.nome.value.trim()}\nCidade: ${f.cidade.value.trim()}` + (f.obs.value.trim() ? `\nObs.: ${f.obs.value.trim()}` : "") + `\n\n(pedido montado no site)`;
     if (mandar(txt, m)) { lista = []; guardar(); pintarLista(); }
   });
   $("#formRevenda").addEventListener("submit", (e) => {
     e.preventDefault();
     const f = e.target, m = $("#msgRevenda");
     if (!f.nome.value.trim() || !f.loja.value.trim() || !f.cidade.value.trim()) { m.textContent = "Preencha nome, comércio e cidade."; return; }
-    mandar(`Olá, Nativa! Quero revender os produtos.\n\nNome: ${f.nome.value.trim()}\nComércio: ${f.loja.value.trim()} (${f.tipo.value})\nCidade: ${f.cidade.value.trim()}\n\nPode me mandar a tabela de revenda?`, m);
+    mandar(`Olá, Nativa! Quero comprar no atacado.\n\nNome: ${f.nome.value.trim()}\nComércio: ${f.loja.value.trim()} (${f.tipo.value})\nCidade: ${f.cidade.value.trim()}\n\nPode me mandar a tabela de atacado?`, m);
   });
 })();

@@ -185,3 +185,27 @@ h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0;letter-spacing:-.01e
 
 .abertura-vitrine .pote{mix-blend-mode:multiply}.abertura-vitrine .pote img{width:100%;height:auto}
 .abertura-vitrine .pote:nth-child(n){bottom:18%}
+
+/* logo e entrega */
+.marca img{width:46px;height:46px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.entrega{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.entrega h2{font-size:clamp(30px,3.6vw,48px);margin-bottom:14px}
+.entrega-texto>p{color:var(--suave);margin:0 0 22px}
+.passos{list-style:none;counter-reset:p;padding:0;margin:0;display:grid;gap:14px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
+.passos li::before{content:counter(p);grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--verm);color:#fff;font:700 18px var(--serif)}
+.passos b{font-size:18px}.passos span{color:var(--suave);font-size:15px}
+.caminhao{margin:0;border-radius:28px;overflow:hidden;box-shadow:var(--sombra);position:relative}
+.caminhao svg{width:100%;height:auto}
+.caminhao figcaption{position:absolute;right:14px;bottom:10px;font-size:11px;color:#f6e7c8;opacity:.8}
+.caminhao .carro{animation:chega 1.4s cubic-bezier(.2,.8,.2,1) both, sacode 1.2s ease-in-out 1.4s infinite}
+.caminhao .roda{animation:gira .8s linear infinite}
+.caminhao .faixas{animation:estrada .7s linear infinite}
+.caminhao .veloz{animation:pisca 1.2s ease-in-out infinite}
+@keyframes chega{from{transform:translateX(-110%)}}
+@keyframes sacode{50%{transform:translateY(-2px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes estrada{to{transform:translateX(-180px)}}
+@keyframes pisca{50%{opacity:.15}}
+@media (max-width:900px){.entrega{grid-template-columns:1fr}}
+.menu a{white-space:nowrap}.marca span{white-space:nowrap}
